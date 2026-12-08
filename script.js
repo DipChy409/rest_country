@@ -72,17 +72,31 @@ searchInput.addEventListener("input", (e) => {
 });
 
 //Theme change on dark & light mode
-themeChanger.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  if (document.body.classList.contains("dark")) {
+function change_theme(){
+   if (document.body.classList.contains("dark")) {
     if (theme_icon.classList.contains("fa-moon")) {
       theme_icon.classList.replace("fa-moon", "fa-lightbulb");
       themeChanger.childNodes[1].textContent = `  Light Mode`;
     }
-  } else {
+  } 
+  else {
     if (theme_icon.classList.contains("fa-lightbulb")) {
       theme_icon.classList.replace("fa-lightbulb", "fa-moon");
       themeChanger.childNodes[1].textContent = "  Dark Mode";
     }
   }
+}
+
+ if(localStorage.getItem("Theme:") === "Dark"){
+    document.body.classList.add("dark");
+    change_theme();
+ }
+ else{
+    document.body.classList.remove("dark");
+ }
+
+themeChanger.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  change_theme();
+  document.body.classList.contains("dark")?localStorage.setItem("Theme:", "Dark"):localStorage.setItem("Theme:", "Light");
 });
