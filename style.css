@@ -159,7 +159,7 @@ main{
     gap: 32px;
   }
 }
-@media (max-width: 588px ){
+@media (max-width: 592px ){
   .countries-container{
     justify-content: center;
   }

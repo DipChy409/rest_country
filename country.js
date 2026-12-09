@@ -1,6 +1,8 @@
 let country_name = new URLSearchParams(window.location.search).get("name");
 let main_tag = document.querySelector("main");
 let borders = document.querySelector("borders");
+const themeChanger = document.querySelector(".theme-changer");
+const theme_icon = document.querySelector(".fa-regular");
 
 async function fetch_country_data(country_name) {
   try {
@@ -86,9 +88,40 @@ async function fetch_country_data(country_name) {
   }
 }
 //trigger fetch_country
-// fetch_country_data(country_name);
+fetch_country_data(country_name);
 
 let back_btn = document.querySelector(".backward");
 back_btn.addEventListener("click", () => {
   window.history.back();
+});
+
+
+console.log("hi");
+function change_theme(){
+   if (document.body.classList.contains("dark")) {
+    if (theme_icon.classList.contains("fa-moon")) {
+      theme_icon.classList.replace("fa-moon", "fa-lightbulb");
+      themeChanger.childNodes[1].textContent = `  Light Mode`;
+    }
+  } 
+  else {
+    if (theme_icon.classList.contains("fa-lightbulb")) {
+      theme_icon.classList.replace("fa-lightbulb", "fa-moon");
+      themeChanger.childNodes[1].textContent = "  Dark Mode";
+    }
+  }
+}
+
+ if(localStorage.getItem("Theme:") === "Dark"){
+    document.body.classList.add("dark");
+    change_theme();
+ }
+ else{
+    document.body.classList.remove("dark");
+ }
+
+themeChanger.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  change_theme();
+  document.body.classList.contains("dark")?localStorage.setItem("Theme:", "Dark"):localStorage.setItem("Theme:", "Light");
 });
