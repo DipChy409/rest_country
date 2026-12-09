@@ -1,11 +1,16 @@
 exports.handler = async function (event) {
   const apiKey = process.env.API_KEY;
-  const query = event.queryStringParameters?.q || "";
+  const params = event.queryStringParameters || {};
+  const query = params.q || "";
+  const code = params.code || "";
 
   const base = "https://api.restcountries.com/countries/v5";
-const url = query
-  ? `${base}?q=${encodeURIComponent(query)}`
-  : base;
+  let url = base;
+  if (code) {
+    url = `${base}/codes.alpha_3/${encodeURIComponent(code)}`;
+  } else if (query) {
+    url = `${base}?q=${encodeURIComponent(query)}`;
+  }
 
   try {
     const response = await fetch(url, {

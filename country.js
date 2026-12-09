@@ -1,6 +1,5 @@
 let country_name = new URLSearchParams(window.location.search).get("name");
 let main_tag = document.querySelector("main");
-let borders = document.querySelector("borders");
 const themeChanger = document.querySelector(".theme-changer");
 const theme_icon = document.querySelector(".fa-regular");
 
@@ -62,19 +61,13 @@ async function fetch_country_data(country_name) {
     //checking has border or not...
     if (page_data.borders.length > 0) {
       for (let border_country of page_data.borders) {
-        fetch(
-          `https://api.restcountries.com/countries/v5/codes.alpha_3/${border_country}?pretty=1`,
-          {
-            headers: {
-              Authorization: `Bearer ${Api_key.key}`,
-            },
-          },
-        )
+                   fetch(`/.netlify/functions/countries?code=${encodeURIComponent(border_country)}`)
           .then((res) => res.json())
           .then((data) => {
+            let name = data.data.objects[0].names.common;
             let anchor = document.createElement("a");
-            anchor.innerText = data.data.objects[0].names.common;
-            anchor.href = `/country.html?name=${data.data.objects[0].names.common}`;
+            anchor.innerText = name;
+            anchor.href = `/country.html?name=${encodeURIComponent(name)}`;
             borders.append(anchor);
           });
       }
@@ -99,7 +92,6 @@ back_btn.addEventListener("click", () => {
 });
 
 
-console.log("hi");
 function change_theme(){
    if (document.body.classList.contains("dark")) {
     if (theme_icon.classList.contains("fa-moon")) {
