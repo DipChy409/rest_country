@@ -2,9 +2,10 @@ exports.handler = async function (event) {
   const apiKey = process.env.API_KEY;
   const query = event.queryStringParameters?.q || "";
 
-  const url = query
-    ? `https://restcountries.com{encodeURIComponent(query)}`
-    : `https://restcountries.com`;
+  const base = "https://api.restcountries.com/countries/v5";
+const url = query
+  ? `${base}?q=${encodeURIComponent(query)}`
+  : base;
 
   try {
     const response = await fetch(url, {
