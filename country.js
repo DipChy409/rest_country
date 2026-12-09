@@ -6,13 +6,16 @@ const theme_icon = document.querySelector(".fa-regular");
 
 async function fetch_country_data(country_name) {
   try {
+    // let fetching_data = await fetch(
+    //   `https://api.restcountries.com/countries/v5?q=${country_name}`,
+    //   {
+    //     headers: {
+    //       Authorization: `Bearer ${Api_key.key}`,
+    //     },
+    //   },
+    // );
     let fetching_data = await fetch(
-      `https://api.restcountries.com/countries/v5?q=${country_name}`,
-      {
-        headers: {
-          Authorization: `Bearer ${Api_key.key}`,
-        },
-      },
+      `/.netlify/functions/countries?q=${encodeURIComponent(country_name)}`
     );
     if (!fetching_data.ok) {
       throw new Error(
